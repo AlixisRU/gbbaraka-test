@@ -29,6 +29,7 @@
       <nav class="site-nav" aria-label="Primary">
         <a href="#home" class="on"><span data-l="uz">Bosh sahifa</span><span data-l="ru">Главная</span></a>
         <a href="#products"><span data-l="uz">Mahsulotlar</span><span data-l="ru">Продукция</span></a>
+        <a href="#calc"><span data-l="uz">Kalkulyator</span><span data-l="ru">Калькулятор</span></a>
         <a href="#order-steps"><span data-l="uz">Buyurtma</span><span data-l="ru">Как заказать</span></a>
         <a href="#about"><span data-l="uz">Biz haqimizda</span><span data-l="ru">О нас</span></a>
         <a href="#order"><span data-l="uz">Kontakt</span><span data-l="ru">Контакты</span></a>
@@ -99,16 +100,29 @@
       </div>
     </section>
 
-    <section class="block two" id="calc">
-      <div>
-        <h2><span data-l="uz">Rulon og‘irligini hisoblang</span><span data-l="ru">Рассчитайте вес плёнки</span></h2>
-        <p><span data-l="uz">O‘lchamlarni kiriting va natijani arizaga qo‘shing. Hisob taxminiy: yoyilgan bir qavat plyonka, zichligi 0,92 g/sm³.</span><span data-l="ru">Введите размеры и добавьте результат в заявку. Расчёт примерный: один слой развёрнутой плёнки, плотность 0,92 г/см³.</span></p>
-      </div>
+    <section class="block" id="calc">
+      <h2><span data-l="uz">Plyonka kalkulyatori</span><span data-l="ru">Калькулятор плёнки</span></h2>
       <form id="c">
-        <label><span data-l="uz">Eni, m</span><span data-l="ru">Ширина, м</span><input name="w" type="number" inputmode="decimal" min="0.1" step="any" value="6" required></label>
-        <label><span data-l="uz">Uzunligi, m</span><span data-l="ru">Длина, м</span><input name="len" type="number" inputmode="decimal" min="1" step="any" value="50" required></label>
-        <label><span data-l="uz">Qalinligi, mikron</span><span data-l="ru">Толщина, микрон</span><input name="th" type="number" inputmode="decimal" min="1" step="any" value="100" required></label>
-        <p id="res" aria-live="polite"></p>
+        <div class="k-tabs">
+          <button type="button" data-mode="kg" aria-pressed="true"><span data-l="uz">Og‘irlik bo‘yicha</span><span data-l="ru">По весу</span></button>
+          <button type="button" data-mode="m2" aria-pressed="false"><span data-l="uz">Kvadrat metr bo‘yicha</span><span data-l="ru">По площади</span></button>
+        </div>
+        <div class="k-fields">
+          <label><span data-l="uz">Plyonka eni, m</span><span data-l="ru">Ширина плёнки, м</span><select name="w"></select><input name="wr" type="range" min="1" max="16" step="0.5" aria-label="m"></label>
+          <label><span data-l="uz">Qalinligi, mikron</span><span data-l="ru">Толщина, микрон</span><select name="th"></select><input name="thr" type="range" min="10" max="120" step="10" aria-label="mkm"></label>
+          <label><span data-l="uz">1 kg narxi, so‘m</span><span data-l="ru">Цена за 1 кг, сум</span><input name="price" type="number" inputmode="numeric" min="0" step="100" value="20000"></label>
+          <label data-for="kg"><span data-l="uz">Og‘irligi, kg</span><span data-l="ru">Вес, кг</span><input name="kg" type="number" inputmode="decimal" min="0.1" step="any" value="10"></label>
+          <label data-for="m2" hidden><span data-l="uz">Kerakli maydon, m²</span><span data-l="ru">Нужная площадь, м²</span><input name="m2" type="number" inputmode="decimal" min="0.1" step="any" value="100"></label>
+        </div>
+        <div class="k-quick" data-for="kg"><button type="button" data-kg="1">1 kg</button><button type="button" data-kg="5">5 kg</button><button type="button" data-kg="10">10 kg</button><button type="button" data-kg="25">25 kg</button><button type="button" data-kg="50">50 kg</button></div>
+        <dl class="k-res" aria-live="polite">
+          <div data-for="m2" hidden><dt><span data-l="uz">Kerakli og‘irlik</span><span data-l="ru">Нужный вес</span></dt><dd><b id="needKg">0</b> <span data-l="uz">kg</span><span data-l="ru">кг</span></dd></div>
+          <div><dt><span data-l="uz">Jami uzunlik</span><span data-l="ru">Общая длина</span></dt><dd><b id="len">0</b> <span data-l="uz">m</span><span data-l="ru">м</span></dd></div>
+          <div><dt><span data-l="uz">Jami summa</span><span data-l="ru">Общая сумма</span></dt><dd><b id="sum">0</b> <span data-l="uz">so‘m</span><span data-l="ru">сум</span></dd></div>
+          <div><dt><span data-l="uz">1 kg dan chiqadi</span><span data-l="ru">Из 1 кг выходит</span></dt><dd><b id="per">0</b> <span data-l="uz">m</span><span data-l="ru">м</span></dd></div>
+          <div><dt><span data-l="uz">1 metr narxi</span><span data-l="ru">Цена 1 метра</span></dt><dd><b id="mp">0</b> <span data-l="uz">so‘m</span><span data-l="ru">сум</span></dd></div>
+        </dl>
+        <p class="k-note"><span data-l="uz">Hisob taxminiy. Aniq narxni menejer tasdiqlaydi.</span><span data-l="ru">Расчёт примерный. Точную цену подтвердит менеджер.</span></p>
         <button class="btn yellow"><span data-l="uz">Arizaga qo‘shish</span><span data-l="ru">Добавить в заявку</span></button>
       </form>
     </section>
