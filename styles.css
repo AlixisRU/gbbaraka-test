@@ -479,10 +479,6 @@ form .btn {
   font-size: 16px;
   cursor: pointer;
 }
-#res {
-  font-size: 20px;
-  font-weight: 700;
-}
 #done {
   display: none;
   font-size: 14px;
@@ -575,3 +571,22 @@ footer {
   .adv { grid-template-columns: 1fr 1fr; gap: 20px; }
   .adv li { border: 0; font-size: 14px; }
 }
+/* Kalkulyator */
+[hidden] { display: none !important; }
+#c { gap: 18px; }
+.k-tabs, .k-quick { display: flex; flex-wrap: wrap; gap: 8px; }
+.k-tabs button, .k-quick button {
+  font: inherit; font-weight: 700; cursor: pointer; color: #0d2257; background: #fff;
+  border: 2px solid #0d2257; border-radius: 9px; padding: 10px 16px;
+}
+.k-tabs button[aria-pressed="true"] { background: #0d2257; color: #fff; }
+.k-fields { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: start; }
+.k-fields input[type="range"] { padding: 0; border: 0; background: none; accent-color: #0d2257; }
+.k-res { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.k-res div { background: #fff; border-radius: 12px; border-top: 4px solid #ffcc0d; padding: 14px; }
+.k-res dt { font-size: 13px; color: #33416b; }
+.k-res dd { font-size: 14px; margin-top: 6px; }
+.k-res b { font-size: 26px; }
+.k-note { font-size: 13px; color: #33416b; }
+@media (max-width: 1120px) { .k-fields { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px) { .k-fields { grid-template-columns: 1fr; } #c { padding: 16px; } }
